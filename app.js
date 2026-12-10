@@ -100,7 +100,7 @@
       '<section class="hero"><div class="wrap"><div class="hero-card">' +
       '<div class="hero-l"><span class="tagline"><i></i>' + esc(C.name) + ' · стоматологія</span>' +
       '<h1>Спокійний шлях до <em>впевненої</em> усмішки</h1>' +
-      '<p class="lead">Камерна клініка, де лікують дбайливо, без поспіху і без жаргону. Обирайте послугу та приходьте в точно вибрану годину.</p>' +
+      '<p class="lead">Лікуємо, відновлюємо та бережемо зуби всієї родини. Оберіть послугу онлайн і приходьте в точно вибрану годину.</p>' +
       '<div class="hero-cta"><a class="btn" href="#/book">Записатися онлайн ' + icon('arrow') + '</a><a class="ulink" href="#/services">Наші послуги ' + icon('arrow') + '</a></div>' +
       '<div class="hero-stats"><div class="hs"><b data-count="12" data-suf="+">0</b><span>років досвіду</span></div><div class="hs"><b data-count="9000" data-suf="+">0</b><span>пацієнтів</span></div><div class="hs"><b>4.9</b><span>середня оцінка</span></div></div></div>' +
       '<div class="hero-r"><span class="chip-tag">Без болю · Без черг</span>' + photo(P.hero, 'main') + photo(P.hero2, 'sub') +
@@ -109,12 +109,10 @@
 
       '<div class="marquee" aria-hidden="true"><div class="mq">' + mq + mq + mq + mq + '</div></div>' +
 
-      '<section><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Чому ми</span><h2>Стоматологія, у яку <em>не страшно</em> повертатися</h2></div>' +
-      '<div class="bento">' +
-      '<div class="bn a rv"><h3>Лікування без болю</h3><p>Сучасна анестезія, повільний темп і пояснення кожного кроку. Страшно — скажіть, зробимо паузу.</p><div class="k">0 болю</div></div>' +
-      '<div class="bn b rv"><h3>Без очікування</h3><p>Ви обираєте точну годину онлайн. Між візитами закладаємо запас, щоб ніхто не чекав у коридорі.</p><div class="k">+15 хв</div></div>' +
-      '<div class="bn c rv"><h3>Чесний план і ціна</h3><p>Спочатку огляд і кошторис, потім лікування. Ніяких сюрпризів у рахунку.</p><div class="k">100%</div></div>' +
-      '</div></div></section>' +
+      '<section><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Переваги клініки</span><h2>Чому обирають <em>' + esc(C.name) + '</em></h2></div>' +
+      '<div class="adv">' + C.advantages.map(function (x, i) {
+        return '<div class="adv-c t' + (i % 6) + ' rv"><span class="adv-n">' + pad(i + 1) + '</span><h3>' + esc(x.t) + '</h3><p>' + esc(x.d) + '</p></div>';
+      }).join('') + '</div></div></section>' +
 
       '<section style="padding-top:0"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Послуги</span><h2>Усе для здорових зубів <em>в одному місці</em></h2></div>' +
       '<div class="rows rv">' + C.services.slice(0, 6).map(svcRow).join('') + '</div>' +
