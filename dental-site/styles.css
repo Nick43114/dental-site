@@ -323,4 +323,5 @@ details .ans{padding:0 26px 24px;color:var(--muted);animation:fade .3s}
 .ph img{animation:kb 18s ease-in-out infinite alternate;transform-origin:center}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
 @media (prefers-reduced-motion:reduce){.ph img{animation:none}}
-.ph.main img{object-position:88% 40%}
+.ph.main img{object-position:68% 52%}
+.ph.sub img{object-position:88% 40%}
