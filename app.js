@@ -431,10 +431,10 @@
     if (standalone || !phone || closed) return;
     var ios = /iPhone|iPad|iPod/i.test(ua);
     $('#a2hsHow').textContent = ios ? 'Натисніть «Поділитися» → «На початковий екран».' : 'Меню браузера ⋮ → «Додати на головний екран».';
-    $('#a2hs').hidden = false;
-    $('#a2hsClose').addEventListener('click', function () { $('#a2hs').hidden = true; try { sessionStorage.setItem('a2hsOff', '1'); } catch (e) {} });
+    $('#a2hs').hidden = false; document.body.classList.add('has-a2hs');
+    $('#a2hsClose').addEventListener('click', function () { $('#a2hs').hidden = true; document.body.classList.remove('has-a2hs'); try { sessionStorage.setItem('a2hsOff', '1'); } catch (e) {} });
     $('#a2hsInstall').addEventListener('click', function () {
-      if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { $('#a2hs').hidden = true; });
+      if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { $('#a2hs').hidden = true; document.body.classList.remove('has-a2hs'); });
     });
     if (deferred) $('#a2hsInstall').hidden = false;
   }
