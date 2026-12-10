@@ -1,5 +1,5 @@
 // Простий офлайн-кеш: після першого відкриття сайт працює і без мережі
-const CACHE = 'smile-v1';
+const CACHE = 'smile-v2';
 const FILES = ['./', 'index.html', 'styles.css', 'config.js', 'app.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

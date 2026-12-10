@@ -60,25 +60,15 @@
   var TOOTH = 'M35 12C20 12 8 24 10 42C12 58 20 68 22 86C24 104 28 118 36 118C44 118 46 100 52 90C55 85 65 85 68 90C74 100 76 118 84 118C92 118 96 104 98 86C100 68 108 58 110 42C112 24 100 12 85 12C75 12 68 18 60 18C52 18 45 12 35 12Z';
   var STAR = 'M0-14C1.500-5 5-1.500 14 0 5 1.500 1.500 5 0 14-1.500 5-5 1.500-14 0-5-1.500-1.500-5 0-14Z';
 
-  function heroArt() {
-    return '<svg viewBox="0 0 480 460" role="img" aria-label="Усміхнений зубчик">' +
-      '<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#D6EEE6"/></linearGradient>' +
-      '<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0E6B66" flood-opacity=".25"/></filter></defs>' +
-      '<path class="blob" d="M92 118C150 40 290 28 374 88C450 142 462 270 400 346C336 424 190 440 110 370C40 308 34 190 92 118Z" fill="var(--mint)"/>' +
-      '<circle cx="404" cy="96" r="34" fill="var(--sun)" class="float b"/>' +
-      '<circle cx="70" cy="368" r="22" fill="#FFE0D4" class="float c"/>' +
-      '<g class="float"><g transform="translate(110 56) scale(2.4)" filter="url(#sh)">' +
-      '<path d="' + TOOTH + '" fill="url(#tg)" stroke="#0E6B66" stroke-width="2.600" stroke-linejoin="round"/>' +
-      '<ellipse cx="38" cy="66" rx="8" ry="5" fill="#FF7A59" opacity=".35"/><ellipse cx="82" cy="66" rx="8" ry="5" fill="#FF7A59" opacity=".35"/>' +
-      '<circle cx="44" cy="54" r="3.200" fill="#16302F"/><circle cx="76" cy="54" r="3.200" fill="#16302F"/>' +
-      '<path d="M48 64Q60 77 72 64" fill="none" stroke="#16302F" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M26 28Q30 22 38 21" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/></g></g>' +
-      '<g transform="translate(70 270) rotate(-24)"><g class="float b"><rect x="0" y="0" width="15" height="120" rx="7.500" fill="#FF7A59"/><rect x="-3" y="-34" width="21" height="40" rx="6" fill="#0E6B66"/>' +
-      '<path d="M2-30v28M7.500-30v28M13-30v28" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></g></g>' +
-      '<g transform="translate(404 220)"><path class="twinkle" d="' + STAR + '" fill="#FFB547"/></g>' +
-      '<g transform="translate(82 120) scale(.7)"><path class="twinkle b" d="' + STAR + '" fill="#0E6B66"/></g>' +
-      '<g transform="translate(352 372) scale(.8)"><path class="twinkle c" d="' + STAR + '" fill="#FF7A59"/></g>' +
-      '</svg>';
+  function photo(src, cls, extra) {
+    var img = src ? '<img src="' + esc(src) + '" alt="" loading="lazy" onerror="this.remove()">' : '';
+    var art = '';
+    if (!extra) {
+      art = cls === 'main'
+        ? '<svg class="ph-art big" viewBox="0 0 120 130" aria-hidden="true"><path d="' + TOOTH + '" fill="#fff" stroke="#123D32" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="38" cy="66" rx="8" ry="5" fill="#D8613C" opacity=".35"/><ellipse cx="82" cy="66" rx="8" ry="5" fill="#D8613C" opacity=".35"/><circle cx="44" cy="54" r="3.2" fill="#13241E"/><circle cx="76" cy="54" r="3.2" fill="#13241E"/><path d="M48 64Q60 77 72 64" fill="none" stroke="#13241E" stroke-width="3" stroke-linecap="round"/></svg>'
+        : '<svg class="ph-art" viewBox="0 0 120 130" aria-hidden="true"><path d="' + TOOTH + '" fill="currentColor"/></svg>';
+    }
+    return '<div class="ph ' + cls + '">' + (extra || '') + art + img + '</div>';
   }
 
   function avatar(d) {
@@ -86,8 +76,8 @@
     if (d.style === 'long') hair = '<path d="M38 58C36 30 52 24 62 24C78 24 86 38 82 58C84 70 86 80 84 92C80 82 78 70 78 58C74 46 62 42 52 40C46 42 42 48 42 58C42 70 40 82 36 92C34 80 38 70 38 58Z" fill="' + d.hair + '"/>';
     else if (d.style === 'bun') hair = '<circle cx="60" cy="21" r="10" fill="' + d.hair + '"/><path d="M39 56C37 32 50 26 61 26C76 26 84 36 81 56C78 44 70 40 60 40C50 40 42 44 39 56Z" fill="' + d.hair + '"/>';
     else hair = '<path d="M39 54C38 32 50 26 62 26C76 26 84 36 81 54C78 44 70 40 60 40C50 40 42 44 39 54Z" fill="' + d.hair + '"/>';
-    return '<svg viewBox="0 0 120 120" role="img" aria-label="' + esc(d.name) + '"><rect width="120" height="120" fill="' + d.bg + '"/>' +
-      '<path d="M8 124C10 94 32 86 60 86C88 86 110 94 112 124Z" fill="#fff"/><path d="M47 86L60 106L73 86" fill="none" stroke="#0E6B66" stroke-width="3" stroke-linejoin="round"/>' +
+    return '<svg class="av" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(d.name) + '"><rect width="120" height="120" fill="' + d.bg + '"/>' +
+      '<path d="M8 124C10 94 32 86 60 86C88 86 110 94 112 124Z" fill="#fff"/><path d="M47 86L60 106L73 86" fill="none" stroke="#123D32" stroke-width="3" stroke-linejoin="round"/>' +
       '<rect x="52" y="72" width="16" height="16" rx="6" fill="' + d.skin + '"/><ellipse cx="60" cy="58" rx="20" ry="23" fill="' + d.skin + '"/>' + hair +
       '<circle cx="52" cy="59" r="1.900" fill="#16302F"/><circle cx="68" cy="59" r="1.900" fill="#16302F"/>' +
       '<path d="M53 68Q60 74 67 68" fill="none" stroke="#16302F" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -98,69 +88,80 @@
       '<g fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".9"><path d="M-10 80L410 120"/><path d="M60-10L120 330"/><path d="M-10 250L420 210"/><path d="M290-10L250 330"/></g>' +
       '<g fill="none" stroke="#fff" stroke-width="6" opacity=".7"><path d="M-10 170L410 180"/><path d="M180-10L190 330"/><path d="M330 100L410 40"/></g>' +
       '<rect x="205" y="130" width="60" height="38" rx="8" fill="#B9DED3"/><rect x="70" y="190" width="70" height="44" rx="8" fill="#B9DED3"/><rect x="285" y="215" width="70" height="50" rx="8" fill="#B9DED3"/><rect x="85" y="20" width="60" height="40" rx="8" fill="#B9DED3"/>' +
-      '<g transform="translate(190 120)"><ellipse cx="0" cy="50" rx="18" ry="6" fill="#0E6B66" opacity=".25"/><path d="M0 50C0 50 -26 22 -26 0A26 26 0 0 1 26 0C26 22 0 50 0 50Z" fill="#FF7A59"/><circle cx="0" cy="0" r="11" fill="#fff"/></g></svg>';
+      '<g transform="translate(190 120)"><ellipse cx="0" cy="50" rx="18" ry="6" fill="#123D32" opacity=".25"/><path d="M0 50C0 50 -26 22 -26 0A26 26 0 0 1 26 0C26 22 0 50 0 50Z" fill="#D8613C"/><circle cx="0" cy="0" r="11" fill="#fff"/></g></svg>';
   }
 
   /* ---------- сторінки ---------- */
   function home() {
-    var pop = ['check', 'clean', 'caries', 'implant'].map(svc);
+    var P = C.photos || {};
+    var star = '<svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-arrow"/></svg>';
+    var mq = C.marquee.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
     return '<div class="view-in">' +
-      '<section class="hero"><div class="wrap hero-grid"><div>' +
-      '<span class="eyebrow">Стоматологія для всієї родини</span>' +
-      '<h1 style="margin-top:16px">Лікуємо так, щоб ви хотіли <em>повернутися</em></h1>' +
-      '<p class="lead">' + esc(C.name) + ' — сучасне лікування без болю та черг. Обирайте послугу і приходьте в точно вибрану годину.</p>' +
-      '<div class="hero-cta"><a class="btn" href="#/book">Записатися онлайн ' + icon('arrow') + '</a><a class="btn btn-ghost" href="#/services">Послуги та ціни</a></div>' +
-      '<div class="hero-note"><span>' + icon('clock') + 'Запис на точну годину</span><span>' + icon('shield') + 'Гарантія на лікування</span><span>' + icon('heart') + 'Дбайливо з дітьми</span></div>' +
-      '</div><div class="hero-art">' + heroArt() + '</div></div></section>' +
-
-      '<section class="stats"><div class="wrap"><div class="stats-in rv">' +
-      '<div class="stat"><b data-count="12" data-suf="+">0</b><span>років досвіду</span></div>' +
-      '<div class="stat"><b data-count="9000" data-suf="+">0</b><span>щасливих пацієнтів</span></div>' +
-      '<div class="stat"><b data-count="' + C.doctors.length + '">0</b><span>лікарі-спеціалісти</span></div>' +
-      '<div class="stat"><b data-count="' + C.chairs + '">0</b><span>сучасні кабінети</span></div>' +
+      '<section class="hero"><div class="wrap"><div class="hero-card">' +
+      '<div class="hero-l"><span class="tagline"><i></i>' + esc(C.name) + ' · стоматологія</span>' +
+      '<h1>Спокійний шлях до <em>впевненої</em> усмішки</h1>' +
+      '<p class="lead">Камерна клініка, де лікують дбайливо, без поспіху і без жаргону. Обирайте послугу та приходьте в точно вибрану годину.</p>' +
+      '<div class="hero-cta"><a class="btn" href="#/book">Записатися онлайн ' + icon('arrow') + '</a><a class="ulink" href="#/services">Наші послуги ' + icon('arrow') + '</a></div>' +
+      '<div class="hero-stats"><div class="hs"><b data-count="12" data-suf="+">0</b><span>років досвіду</span></div><div class="hs"><b data-count="9000" data-suf="+">0</b><span>пацієнтів</span></div><div class="hs"><b>4.9</b><span>середня оцінка</span></div></div></div>' +
+      '<div class="hero-r"><span class="chip-tag">Без болю · Без черг</span>' + photo(P.hero, 'main') + photo(P.hero2, 'sub') +
+      '<div class="glass float-card"><small>Найближчий вільний час</small><b>' + nextFree() + '</b><a href="#/book">Записатися ' + icon('arrow') + '</a></div></div>' +
       '</div></div></section>' +
 
-      '<section class="why"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Чому ми</span><h2>Без стресу — від запису до виписки</h2></div>' +
-      '<div class="grid g3">' +
-      '<div class="card rv"><div class="ic">' + icon('heart') + '</div><h3>Лікування без болю</h3><p>Сучасна анестезія, повільний темп і пояснення кожного кроку. Страшно — скажіть, ми зробимо паузу.</p></div>' +
-      '<div class="card rv"><div class="ic">' + icon('clock') + '</div><h3>Без очікування</h3><p>Ви обираєте точну годину онлайн. Ми закладаємо запас між візитами, щоб ніхто не чекав у коридорі.</p></div>' +
-      '<div class="card rv"><div class="ic">' + icon('shield') + '</div><h3>Чесний план і ціна</h3><p>Спочатку огляд і кошторис, потім лікування. Нічого зайвого і ніяких сюрпризів у рахунку.</p></div>' +
+      '<div class="marquee" aria-hidden="true"><div class="mq">' + mq + mq + mq + mq + '</div></div>' +
+
+      '<section><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Чому ми</span><h2>Стоматологія, у яку <em>не страшно</em> повертатися</h2></div>' +
+      '<div class="bento">' +
+      '<div class="bn a rv"><h3>Лікування без болю</h3><p>Сучасна анестезія, повільний темп і пояснення кожного кроку. Страшно — скажіть, зробимо паузу.</p><div class="k">0 болю</div></div>' +
+      '<div class="bn b rv"><h3>Без очікування</h3><p>Ви обираєте точну годину онлайн. Між візитами закладаємо запас, щоб ніхто не чекав у коридорі.</p><div class="k">+15 хв</div></div>' +
+      '<div class="bn c rv"><h3>Чесний план і ціна</h3><p>Спочатку огляд і кошторис, потім лікування. Ніяких сюрпризів у рахунку.</p><div class="k">100%</div></div>' +
       '</div></div></section>' +
 
-      '<section style="padding-top:0"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Популярне</span><h2>З чого починають наші пацієнти</h2></div>' +
-      '<div class="grid g4">' + pop.map(svcCard).join('') + '</div>' +
-      '<div class="rv" style="margin-top:28px"><a class="btn btn-ghost" href="#/services">Усі послуги ' + icon('arrow') + '</a></div></div></section>' +
+      '<section style="padding-top:0"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Послуги</span><h2>Усе для здорових зубів <em>в одному місці</em></h2></div>' +
+      '<div class="rows rv">' + C.services.slice(0, 6).map(svcRow).join('') + '</div>' +
+      '<div class="rv" style="margin-top:32px"><a class="btn btn-ghost" href="#/services">Усі послуги та ціни ' + icon('arrow') + '</a></div></div></section>' +
 
-      '<section style="background:var(--bg2)"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Команда</span><h2>Лікарі, які пояснюють, а не лякають</h2></div>' +
-      '<div class="grid g3">' + C.doctors.map(function (d) {
-        return '<div class="card doc rv"><div class="av">' + avatar(d) + '</div><h3>' + esc(d.name) + '</h3><div class="role">' + esc(d.role) + '</div><small>' + esc(d.exp) + '</small></div>';
+      '<section class="dark"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Як це відбувається</span><h2>Чотири кроки до <em>усмішки</em>, якою пишаєтесь</h2></div>' +
+      '<div class="steps4">' +
+      '<div class="st rv"><i>01</i><h3>Запис за хвилину</h3><p>Обираєте послугу та вільну годину. Чекати дзвінка не потрібно.</p></div>' +
+      '<div class="st rv"><i>02</i><h3>Огляд і план</h3><p>Лікар оцінює стан зубів і чесно називає варіанти та вартість.</p></div>' +
+      '<div class="st rv"><i>03</i><h3>Дбайливе лікування</h3><p>Анестезія, акуратна робота, пледи й навушники для спокою.</p></div>' +
+      '<div class="st rv"><i>04</i><h3>Усмішка надовго</h3><p>Нагадуємо про огляди й даємо гарантію на виконані роботи.</p></div>' +
+      '</div></div></section>' +
+
+      '<section><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Команда</span><h2>Лікарі, які <em>пояснюють</em>, а не лякають</h2></div>' +
+      '<div class="docs">' + C.doctors.map(function (d, i) {
+        return '<div class="doc rv">' + photo((P.doctors || [])[i], '', avatar(d)) + '<h3>' + esc(d.name) + '</h3><div class="role">' + esc(d.role) + '</div><small>' + esc(d.exp) + '</small></div>';
       }).join('') + '</div></div></section>' +
 
-      '<section><div class="wrap split"><div class="rv"><span class="eyebrow">Як це відбувається</span><h2 style="margin:12px 0 14px">Три кроки до здорової усмішки</h2><p class="lead">Усе просто: обираєте час, приходите, отримуєте план. Підказки й нагадування — за нами.</p></div>' +
-      '<div class="steps rv">' +
-      '<div class="step"><h3>Оберіть послугу та годину</h3><p>Онлайн-запис займає хвилину. Показуємо лише вільний час.</p></div>' +
-      '<div class="step"><h3>Прийдіть на огляд</h3><p>Лікар оцінить стан зубів, складе план і назве вартість до початку лікування.</p></div>' +
-      '<div class="step"><h3>Лікуйтеся спокійно</h3><p>Анестезія, акуратна робота і рекомендації, щоб результат тримався роками.</p></div>' +
-      '</div></div></section>' +
-
-      '<section style="padding-top:0"><div class="wrap"><div class="cta rv"><div><h2>Час подбати про усмішку</h2><p>Запишіться на консультацію — підберемо зручну годину вже сьогодні.</p></div>' +
-      '<a class="btn" href="#/book">Обрати час ' + icon('arrow') + '</a>' +
-      '<svg class="tooth-bg" viewBox="0 0 120 130"><path d="' + TOOTH + '" fill="#fff"/></svg></div></div></section></div>';
+      '<section style="padding-top:0"><div class="wrap"><div class="cta rv"><div><h2>Час подбати про <em>свою усмішку</em></h2><p>Запишіться на консультацію — підберемо зручну годину вже сьогодні.</p></div>' +
+      '<a class="btn btn-lime" href="#/book">Обрати час ' + icon('arrow') + '</a></div></div></section></div>';
   }
 
-  function svcCard(s) {
-    return '<a class="card svc rv" href="#/book?s=' + s.id + '"><div class="ic">' + icon(s.icon) + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p>' +
-      '<div class="svc-meta"><span class="pr">від ' + money(s.price) + '</span><span class="du">' + icon('clock') + s.dur + ' хв</span><span class="svc-go">Записатися ' + icon('arrow') + '</span></div></a>';
+  function nextFree() {
+    var d = new Date(); d.setHours(0, 0, 0, 0);
+    var dur = C.services[0].dur;
+    for (var i = 0; i < C.bookDays; i++) {
+      var x = new Date(d.getTime()); x.setDate(d.getDate() + i);
+      if (!hasHours(x)) continue;
+      var sl = freeSlots(ymd(x), dur);
+      if (sl.length) return (i === 0 ? 'Сьогодні' : i === 1 ? 'Завтра' : DAYS_FULL[x.getDay()] + ', ' + x.getDate() + ' ' + MONTHS[x.getMonth()]) + ' о ' + fmtT(sl[0]);
+    }
+    return 'Дізнайтесь у адміністратора';
+  }
+
+  function svcRow(s, i) {
+    return '<a class="row" href="#/book?s=' + s.id + '"><span class="num">' + pad(i + 1) + '</span><div><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p></div>' +
+      '<div class="row-m"><b>від ' + money(s.price) + '</b><span>' + s.dur + ' хв</span></div><span class="go">' + icon('arrow') + '</span></a>';
   }
 
   function services() {
-    return '<div class="view-in"><div class="wrap page-h"><span class="eyebrow">Послуги та ціни</span><h1>Усе для здорових зубів</h1>' +
+    return '<div class="view-in"><div class="wrap page-h"><span class="eyebrow">Послуги та ціни</span><h1>Усе для <em>здорових</em> зубів</h1>' +
       '<p class="lead">Ціни вказано «від» — точну вартість лікар називає після огляду. Тривалість використовується для запису на конкретну годину.</p></div>' +
-      '<section style="padding-top:36px"><div class="wrap"><div class="grid g3">' + C.services.map(svcCard).join('') + '</div></div></section></div>';
+      '<section style="padding-top:36px"><div class="wrap"><div class="rows">' + C.services.map(svcRow).join('') + '</div></div></section></div>';
   }
 
   function faq() {
-    return '<div class="view-in"><div class="wrap page-h"><span class="eyebrow">Питання та відповіді</span><h1>Відповіді на те, що часто питають</h1>' +
+    return '<div class="view-in"><div class="wrap page-h"><span class="eyebrow">Питання та відповіді</span><h1>Відповіді на те, що <em>часто</em> питають</h1>' +
       '<div class="search">' + icon('mirror') + '<input id="faqQ" type="search" placeholder="Наприклад: біль, діти, гарантія" aria-label="Пошук"></div>' +
       '<div class="chips" id="faqTags"></div><div class="faq-list" id="faqList"></div>' +
       '<div class="rv" style="margin-top:32px"><p class="lead" style="margin-bottom:16px">Не знайшли відповідь? Зателефонуйте або запишіться на консультацію.</p><a class="btn" href="#/contacts">Контакти ' + icon('arrow') + '</a></div></div></div>';
@@ -188,7 +189,7 @@
       return '<tr class="' + (d === today ? 'today ' : '') + (h ? '' : 'off') + '"><td>' + DAYS_FULL[d].charAt(0).toUpperCase() + DAYS_FULL[d].slice(1) + '</td><td>' + (h ? fmtT(h[0]) + ' – ' + fmtT(h[1]) : 'вихідний') + '</td></tr>';
     }).join('');
     var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.address);
-    return '<div class="view-in"><div class="wrap page-h"><span class="eyebrow">Контакти</span><h1>Чекаємо на вас</h1></div>' +
+    return '<div class="view-in"><div class="wrap page-h"><span class="eyebrow">Контакти</span><h1>Чекаємо <em>на вас</em></h1></div>' +
       '<section style="padding-top:32px"><div class="wrap c-grid"><div class="card c-list">' +
       '<div class="c-item"><div class="ic">' + icon('pin') + '</div><div><b>Адреса</b><a href="' + mapUrl + '" target="_blank" rel="noopener">' + esc(C.address) + '</a></div></div>' +
       '<div class="c-item"><div class="ic">' + icon('phone') + '</div><div><b>Телефон</b><a href="tel:' + esc(C.phoneRaw) + '">' + esc(C.phone) + '</a></div></div>' +
@@ -205,7 +206,7 @@
     var id = q.get('s');
     if (id && svc(id)) { S.svc = id; S.time = null; }
     S.done = null; S.err = '';
-    return '<div class="view-in"><div class="wrap page-h"><span class="eyebrow">Онлайн-запис</span><h1>Оберіть зручну годину</h1>' +
+    return '<div class="view-in"><div class="wrap page-h"><span class="eyebrow">Онлайн-запис</span><h1>Оберіть <em>зручну</em> годину</h1>' +
       '<p class="lead">Показуємо лише вільний час з урахуванням тривалості процедури.</p></div>' +
       '<section style="padding-top:32px"><div class="wrap"><div class="bk" id="bk"></div></div></section></div>';
   }
@@ -251,7 +252,7 @@
     return '<div class="panel done"><svg class="ok" viewBox="0 0 84 84"><circle cx="42" cy="42" r="42"/><path d="M26 43l11 11 21-24"/></svg>' +
       '<h2>Ви записані!</h2><p class="lead" style="margin:10px auto 0">Чекаємо вас у ' + esc(C.name) + '. Нагадайте собі про візит — додайте його в календар.</p>' +
       '<dl><dt>Послуга</dt><dd>' + esc(s ? s.title : '') + '</dd><dt>Коли</dt><dd>' + longDate(b.date) + '</dd><dt>Година</dt><dd>' + fmtT(b.start) + '–' + fmtT(b.start + b.dur) + '</dd><dt>Адреса</dt><dd>' + esc(C.address) + '</dd></dl>' +
-      '<div class="row"><button class="btn" data-act="ics">Додати в календар</button><button class="btn btn-ghost" data-act="newbk">Новий запис</button></div></div>';
+      '<div class="row2"><button class="btn" data-act="ics">Додати в календар</button><button class="btn btn-ghost" data-act="newbk">Новий запис</button></div></div>';
   }
 
   function submitBook() {
@@ -282,7 +283,7 @@
   var ownerErr = '';
   function owner() {
     if (sessionStorage.getItem('own') !== '1') {
-      return '<div class="view-in"><div class="wrap page-h"><span class="eyebrow">Для власника</span><h1>Кабінет</h1></div><section style="padding-top:28px"><div class="wrap"><div class="panel" style="max-width:420px">' +
+      return '<div class="view-in"><div class="wrap page-h"><span class="eyebrow">Для власника</span><h1>Кабі<em>нет</em></h1></div><section style="padding-top:28px"><div class="wrap"><div class="panel" style="max-width:420px">' +
         '<div class="field"><label for="pw">Пароль</label><input id="pw" type="password" autocomplete="current-password"></div>' + (ownerErr ? '<p class="err">' + esc(ownerErr) + '</p>' : '') +
         '<button class="btn btn-teal" data-act="login">Увійти</button></div></div></section></div>';
     }
@@ -290,18 +291,29 @@
     var all = store.get().sort(function (a, b) { return a.date === b.date ? a.start - b.start : (a.date < b.date ? -1 : 1); });
     var up = all.filter(function (b) { return b.date >= now; });
     var todayN = all.filter(function (b) { return b.date === now; }).length;
+    var revenue = up.reduce(function (n, b) { var s = svc(b.svc); return n + (s ? s.price : 0); }, 0);
     var byDay = {};
     up.forEach(function (b) { (byDay[b.date] = byDay[b.date] || []).push(b); });
+    // навантаження на 7 днів
+    var week = [], mx = 1, t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    for (var i = 0; i < 7; i++) {
+      var x = new Date(t0.getTime()); x.setDate(t0.getDate() + i);
+      var n = (byDay[ymd(x)] || []).length; mx = Math.max(mx, n); week.push({ d: DAYS[x.getDay()], n: n, today: i === 0 });
+    }
+    var bars = week.map(function (w) {
+      return '<div class="bar' + (w.today ? ' hot' : '') + '"><b>' + (w.n || '') + '</b><i style="height:' + Math.max(8, Math.round(w.n / mx * 100)) + '%"></i>' + w.d + '</div>';
+    }).join('');
     var body = Object.keys(byDay).map(function (d) {
       return '<h3 class="day-h">' + longDate(d) + '</h3>' + byDay[d].map(function (b) {
         var s = svc(b.svc);
         return '<div class="bk-row"><div class="t">' + fmtT(b.start) + '</div><div><b>' + esc(b.name) + '</b> · <a href="tel:' + esc(b.phone.replace(/[^\d+]/g, '')) + '">' + esc(b.phone) + '</a><small>' + esc(s ? s.title : b.svc) + ' · ' + b.dur + ' хв · крісло ' + b.chair + (b.note ? ' · ' + esc(b.note) : '') + '</small></div><button class="x" data-act="del" data-v="' + b.id + '" aria-label="Видалити запис">×</button></div>';
       }).join('');
     }).join('') || '<div class="empty" style="margin-top:20px">Майбутніх записів поки немає.</div>';
-    return '<div class="view-in"><div class="wrap page-h"><span class="eyebrow">Для власника</span><h1>Записи пацієнтів</h1></div><section style="padding-top:28px"><div class="wrap">' +
-      '<div class="own-top"><div class="chips"><button class="chip" data-act="csv">Експорт у CSV</button><button class="chip" data-act="past">Очистити минулі</button></div><button class="btn btn-ghost btn-sm" data-act="logout">Вийти</button></div>' +
-      '<div class="own-stats"><div class="card"><b>' + up.length + '</b><span>майбутніх записів</span></div><div class="card"><b>' + todayN + '</b><span>сьогодні</span></div><div class="card"><b>' + all.length + '</b><span>усього збережено</span></div></div>' +
-      body + '<div class="note"><b>Важливо.</b> Записи зберігаються в браузері цього пристрою, а пароль перевіряється на самій сторінці. Для реальної клініки потрібен сервер із базою даних — тоді записи бачитимуть усі пристрої, а пароль буде захищено.</div></div></section></div>';
+    return '<div class="view-in"><section style="padding-top:clamp(20px,4vw,40px)"><div class="wrap"><div class="dash">' +
+      '<div class="dash-h"><div><small>Кабінет власника</small><h1>Записи <em>пацієнтів</em></h1></div><div class="dash-btns"><button class="chip" data-act="csv">Експорт у CSV</button><button class="chip" data-act="past">Очистити минулі</button><button class="chip" data-act="logout">Вийти</button></div></div>' +
+      '<div class="dash-grid"><div class="gl"><h3>Навантаження на 7 днів</h3><div class="bars">' + bars + '</div></div>' +
+      '<div class="gl"><h3>Майбутні записи</h3><div class="big-n">' + up.length + '<small> візитів</small></div><div class="mini"><div><b>' + todayN + '</b><span>сьогодні</span></div><div><b>' + money(revenue) + '</b><span>орієнтовно за послугами</span></div></div></div></div>' +
+      body + '<div class="note"><b>Важливо.</b> Записи зберігаються в браузері цього пристрою, а пароль перевіряється на самій сторінці. Для реальної клініки потрібен сервер із базою даних — тоді записи бачитимуть усі пристрої, а пароль буде захищено.</div></div></div></section></div>';
   }
 
   /* ---------- маршрутизатор ---------- */
@@ -338,6 +350,7 @@
   }
   function initReveal() {
     var els = $$('.rv', view);
+    $$('[data-count]', view).forEach(function (c) { if (!c.closest('.rv')) countUp(c); });
     els.forEach(function (el) {
       var i = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('rv'); }).indexOf(el);
       el.style.setProperty('--d', Math.min(i, 6) * 0.08 + 's');
