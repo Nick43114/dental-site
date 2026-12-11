@@ -414,3 +414,68 @@ body.has-a2hs main{padding-bottom:110px}
 .adv-c.t2 .adv-n,.adv-c.t4 .adv-n{color:var(--lime)}
 @media (max-width:900px){.adv{grid-template-columns:repeat(2,minmax(0,1fr))}.adv-c.t4{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.adv-c.t4 p{color:var(--muted)}.adv-c.t4 .adv-n{color:var(--terra)}.adv-c.t3{background:var(--green);color:var(--paper);box-shadow:none}.adv-c.t3 p{color:#BCD0C7}.adv-c.t3 .adv-n{color:var(--lime)}.adv-c.t2{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.adv-c.t2 p{color:var(--muted)}.adv-c.t2 .adv-n{color:var(--terra)}}
 @media (max-width:600px){.adv{grid-template-columns:minmax(0,1fr)}.adv-c{min-height:0;padding:24px 22px 26px}.adv-n{padding-bottom:8px}}
+
+/* ===== дизайн-апгрейд: рух, манифест, відгуки, нижня панель ===== */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;background:linear-gradient(90deg,var(--terra),var(--lime));transform-origin:left;transform:scaleX(var(--p,0));pointer-events:none}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.wd>span{display:inline-block;animation:wup .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .08s)}
+@keyframes wup{from{transform:translateY(108%)}}
+.has-intro .wd>span{animation-delay:calc(1s + var(--i) * .08s)}
+.hero-r .main{animation:clipin 1.3s .15s cubic-bezier(.7,0,.2,1) both;translate:0 calc(var(--py,0px) * -.6)}
+.hero-r .sub{translate:0 calc(var(--py,0px) * .9)}
+.chip-tag{translate:0 calc(var(--py,0px) * .5)}
+.has-intro .hero-r .main{animation-delay:1.1s}
+@keyframes clipin{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.mag{transition:transform .25s,background .25s,translate .18s}
+
+/* маніфест: слова проявляються при прокручуванні */
+.mani{padding:clamp(70px,11vw,150px) 0 clamp(40px,7vw,90px)}
+.mani .eyebrow{margin-bottom:26px}
+.mani-t{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,5vw,4rem);line-height:1.14;letter-spacing:-.02em;max-width:19em}
+.mani-t .w{opacity:.16;transition:opacity .35s}
+.mani-t .w.on{opacity:1}
+.mani-t .w.em{font-style:italic;color:var(--terra)}
+
+/* відгуки */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.revs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.revs{grid-template-columns:minmax(0,1fr)}}
+.rev{background:var(--paper);border-radius:var(--rad);padding:28px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:20px;justify-content:space-between}
+.rev blockquote{font-family:var(--serif);font-size:1.2rem;line-height:1.35}
+.rev figcaption{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.rev figcaption small{color:var(--muted);width:100%}
+.tag2{background:var(--mint);color:var(--green);font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px}
+
+/* CTA: канали звʼязку */
+.cta-act{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.cta .btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px var(--lime)}
+@media (max-width:600px){.cta-act{width:100%}.cta-act .btn{flex:1 1 40%}}
+
+/* заставка */
+.intro{position:fixed;inset:0;z-index:300;background:var(--green);color:var(--lime);display:grid;place-items:center;animation:introout .9s .95s cubic-bezier(.7,0,.2,1) forwards}
+.intro-in{display:flex;flex-direction:column;align-items:center;gap:14px;animation:introin .8s cubic-bezier(.2,.8,.2,1) both}
+.intro-in b{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:-.01em}
+@keyframes introin{from{opacity:0;transform:translateY(16px)}}
+@keyframes introout{to{transform:translateY(-100%);visibility:hidden}}
+
+/* курсор (лише з мишею) */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--terra);border-radius:50%;pointer-events:none;z-index:250;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .25s}
+.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(226,240,106,.35);border-color:transparent}
+
+/* нижня панель на телефоні */
+.mbar{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;gap:10px;padding:8px;border-radius:999px;background:rgba(251,249,244,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 34px -12px rgba(0,0,0,.35),inset 0 0 0 1px var(--line)}
+.mbar .btn{flex:1;padding:13px 10px;font-size:.95rem}
+@media (max-width:860px){
+  .mbar{display:flex}
+  body:not(.no-mbar){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  body:not(.no-mbar) .a2hs{bottom:calc(88px + env(safe-area-inset-bottom))}
+  body.no-mbar .mbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){.mani-t .w{opacity:1}.intro{display:none}.prog{display:none}.hero-r .main{animation:none}}
+
+.logo{min-height:44px}
+
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.split .faq-list{max-width:none}

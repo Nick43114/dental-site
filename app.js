@@ -92,6 +92,37 @@
   }
 
   /* ---------- сторінки ---------- */
+  function words(arr) {
+    return arr.map(function (w, i) { return '<span class="wd"><span style="--i:' + i + '">' + w + '</span></span>'; }).join(' ');
+  }
+  function manifesto() {
+    var parts = String(C.manifesto || '').split(/\s+/).filter(Boolean);
+    if (!parts.length) return '';
+    return '<section class="mani"><div class="wrap"><span class="eyebrow rv">Наш підхід</span><p class="mani-t" id="mani">' + parts.map(function (w) {
+      var m = /^\*(.+?)\*(.*)$/.exec(w);
+      return m ? '<span class="w em">' + esc(m[1]) + esc(m[2]) + '</span>' : '<span class="w">' + esc(w) + '</span>';
+    }).join(' ') + '</p></div></section>';
+  }
+  function reviewsHtml() {
+    var r = C.reviews || [];
+    if (!r.length) return '';
+    return '<section style="padding-top:0"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Відгуки</span><h2>Що кажуть <em>наші пацієнти</em></h2></div><div class="revs">' + r.map(function (x) {
+      return '<figure class="rev rv"><blockquote>' + esc(x.text) + '</blockquote><figcaption><b>' + esc(x.name) + '</b>' + (x.service ? '<span class="tag2">' + esc(x.service) + '</span>' : '') + (x.doctor ? '<small>Лікар: ' + esc(x.doctor) + '</small>' : '') + (x.date ? '<small>' + esc(x.date) + '</small>' : '') + '</figcaption></figure>';
+    }).join('') + '</div></div></section>';
+  }
+  function faqPreview() {
+    return '<section><div class="wrap split"><div class="rv"><span class="eyebrow">Питання</span><h2 style="margin:14px 0 16px">Питання, які ви <em>хотіли</em> поставити</h2><p class="lead" style="margin-bottom:24px">Коротко про біль, гарантію, оплату й запис. Решту підкаже адміністратор.</p><a class="btn btn-ghost" href="#/faq">Усі питання ' + icon('arrow') + '</a></div>' +
+      '<div class="faq-list rv" style="margin-top:0">' + C.faq.slice(0, 4).map(function (f) {
+        return '<details><summary><span>' + esc(f.q) + '</span></summary><div class="ans">' + esc(f.a) + '</div></details>';
+      }).join('') + '</div></div></section>';
+  }
+  function channels() {
+    var h = '<a class="btn btn-ghost" href="tel:' + esc(C.phoneRaw) + '">Подзвонити</a>';
+    if (C.telegram) h += '<a class="btn btn-ghost" href="' + esc(C.telegram) + '" target="_blank" rel="noopener">Telegram</a>';
+    if (C.viber) h += '<a class="btn btn-ghost" href="viber://chat?number=' + esc(C.viber) + '">Viber</a>';
+    return h;
+  }
+
   function home() {
     var P = C.photos || {};
     var star = '<svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-arrow"/></svg>';
@@ -99,15 +130,16 @@
     return '<div class="view-in">' +
       '<section class="hero"><div class="wrap"><div class="hero-card">' +
       '<div class="hero-l"><span class="tagline"><i></i>' + esc(C.name) + ' · стоматологія</span>' +
-      '<h1>Спокійний шлях до <em>впевненої</em> усмішки</h1>' +
+      '<h1 class="split-h">' + words(['Спокійний', 'шлях', 'до', '<em>впевненої</em>', 'усмішки']) + '</h1>' +
       '<p class="lead">Лікуємо, відновлюємо та бережемо зуби всієї родини. Оберіть послугу онлайн і приходьте в точно вибрану годину.</p>' +
-      '<div class="hero-cta"><a class="btn" href="#/book">Записатися онлайн ' + icon('arrow') + '</a><a class="ulink" href="#/services">Наші послуги ' + icon('arrow') + '</a></div>' +
+      '<div class="hero-cta"><a class="btn mag" href="#/book">Записатися онлайн ' + icon('arrow') + '</a><a class="ulink" href="#/services">Наші послуги ' + icon('arrow') + '</a></div>' +
       '<div class="hero-stats"><div class="hs"><b data-count="12" data-suf="+">0</b><span>років досвіду</span></div><div class="hs"><b data-count="9000" data-suf="+">0</b><span>пацієнтів</span></div><div class="hs"><b>4.9</b><span>середня оцінка</span></div></div></div>' +
       '<div class="hero-r"><span class="chip-tag">Без болю · Без черг</span>' + photo(P.hero, 'main') + photo(P.hero2, 'sub') +
       '<div class="glass float-card"><small>Найближчий вільний час</small><b>' + nextFree() + '</b><a href="#/book">Записатися ' + icon('arrow') + '</a></div></div>' +
       '</div></div></section>' +
 
       '<div class="marquee" aria-hidden="true"><div class="mq">' + mq + mq + mq + mq + '</div></div>' +
+      manifesto() +
 
       '<section><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Переваги клініки</span><h2>Чому обирають <em>' + esc(C.name) + '</em></h2></div>' +
       '<div class="adv">' + C.advantages.map(function (x, i) {
@@ -131,8 +163,10 @@
         return '<div class="doc rv">' + photo((P.doctors || [])[i], '', avatar(d)) + '<h3>' + esc(d.name) + '</h3><div class="role">' + esc(d.role) + '</div><small>' + esc(d.exp) + '</small></div>';
       }).join('') + '</div></div></section>' +
 
-      '<section style="padding-top:0"><div class="wrap"><div class="cta rv"><div><h2>Час подбати про <em>свою усмішку</em></h2><p>Запишіться на консультацію — підберемо зручну годину вже сьогодні.</p></div>' +
-      '<a class="btn btn-lime" href="#/book">Обрати час ' + icon('arrow') + '</a></div></div></section></div>';
+      reviewsHtml() + faqPreview() +
+
+      '<section style="padding-top:0"><div class="wrap"><div class="cta rv"><div><h2>Час подбати про <em>свою усмішку</em></h2><p>Запишіться онлайн або зверніться зручним способом. Відповідаємо в робочі години.</p></div>' +
+      '<div class="cta-act"><a class="btn btn-lime mag" href="#/book">Обрати час ' + icon('arrow') + '</a>' + channels() + '</div></div></div></section></div>';
   }
 
   function nextFree() {
@@ -314,6 +348,53 @@
       body + '<div class="note"><b>Важливо.</b> Записи зберігаються в браузері цього пристрою, а пароль перевіряється на самій сторінці. Для реальної клініки потрібен сервер із базою даних — тоді записи бачитимуть усі пристрої, а пароль буде захищено.</div></div></div></section></div>';
   }
 
+  /* ---------- ефекти: заставка, курсор, магніт, паралакс, прогрес ---------- */
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var fine = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+  var scrubBox = null, scrubW = [], heroR = null, progEl = $('#prog'), ticking = false;
+
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var y = window.scrollY || 0, vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
+      if (progEl) progEl.style.setProperty('--p', max > 0 ? Math.min(1, y / max) : 0);
+      if (heroR && !reduce) heroR.style.setProperty('--py', Math.min(y * 0.12, 80) + 'px');
+      if (scrubBox && scrubW.length) {
+        var b = scrubBox.getBoundingClientRect();
+        var p = Math.max(0, Math.min(1, (vh * 0.9 - b.top) / (vh * 0.5)));
+        var n = Math.round(p * scrubW.length);
+        for (var i = 0; i < scrubW.length; i++) scrubW[i].classList.toggle('on', i < n);
+      }
+    });
+  }
+  function magnet() {
+    if (reduce || !fine) return;
+    $$('.mag').forEach(function (b) {
+      b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.22) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.3) + 'px'; });
+      b.addEventListener('mouseleave', function () { b.style.translate = ''; });
+    });
+  }
+  function cursor() {
+    if (reduce || !fine) return;
+    var c = document.createElement('div'); c.className = 'cur'; document.body.appendChild(c);
+    var x = -100, y = -100, cx = x, cy = y;
+    document.addEventListener('mousemove', function (e) { x = e.clientX; y = e.clientY; c.style.opacity = 1; }, { passive: true });
+    document.addEventListener('mouseleave', function () { c.style.opacity = 0; });
+    document.addEventListener('mouseover', function (e) { c.classList.toggle('big', !!(e.target.closest && e.target.closest('a,button,summary,.chip,.tm,.dt,input,textarea'))); });
+    (function loop() { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; c.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; requestAnimationFrame(loop); })();
+  }
+  function intro() {
+    if (reduce) return;
+    var onHome = !location.hash || /^#\/?$/.test(location.hash);
+    var seen = false; try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (e) {}
+    if (!onHome || seen) return;
+    var el = document.createElement('div'); el.className = 'intro';
+    el.innerHTML = '<div class="intro-in"><svg viewBox="0 0 120 130" width="60" height="65" aria-hidden="true"><path d="' + TOOTH + '" fill="#E2F06A"/></svg><b>' + esc(C.name) + '</b></div>';
+    document.body.appendChild(el); document.body.classList.add('has-intro');
+    setTimeout(function () { el.remove(); document.body.classList.remove('has-intro'); }, 1900);
+  }
+
   /* ---------- маршрутизатор ---------- */
   var view = $('#view');
   var routes = { '': home, services: services, book: book, faq: faq, contacts: contacts, owner: owner };
@@ -332,6 +413,9 @@
     $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
     window.scrollTo(0, 0);
     initReveal();
+    document.body.classList.toggle('no-mbar', path === 'book' || path === 'owner');
+    scrubBox = $('#mani'); scrubW = scrubBox ? $$('.w', scrubBox) : []; heroR = $('.hero-r');
+    magnet(); onScroll();
   }
 
   /* ---------- анімації ---------- */
@@ -415,6 +499,8 @@
   });
   window.addEventListener('scroll', function () { $('#top').classList.toggle('stuck', window.scrollY > 8); }, { passive: true });
   window.addEventListener('hashchange', route);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
 
   /* ---------- «додайте на головний екран» (лише телефон) ---------- */
   var deferred = null;
@@ -442,6 +528,9 @@
   $('#logoName').textContent = C.name;
   $('#fName').textContent = C.name;
   $('#fTag').textContent = C.tagline;
+  $('#mbarCall').href = 'tel:' + C.phoneRaw;
+  intro();
+  cursor();
   route();
   initA2HS();
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
